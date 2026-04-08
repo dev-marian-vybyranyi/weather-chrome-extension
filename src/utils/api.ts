@@ -1,4 +1,4 @@
-const OPEN_WEATHER_API_KEY = "e3af9ef60dcf15fd9ea0e2229a68ec40";
+const OPEN_WEATHER_API_KEY = "<INSERT OPEN WEATHER API KEY>";
 
 export interface OpenWeatherData {
   name: string;
@@ -22,13 +22,24 @@ export interface OpenWeatherData {
   };
 }
 
-export async function fetchOpenWeatherData(city: string): Promise<any> {
+export type OpenWeatherTempScale = "metric" | "imperial";
+
+export async function fetchOpenWeatherData(
+  city: string,
+  tempScale: OpenWeatherTempScale,
+): Promise<OpenWeatherData> {
   const res = await fetch(
-    `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${OPEN_WEATHER_API_KEY}`,
+    `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=${tempScale}&appid=${OPEN_WEATHER_API_KEY}`,
   );
+
   if (!res.ok) {
     throw new Error("City not found");
   }
+
   const data: OpenWeatherData = await res.json();
   return data;
+}
+
+export function getWeatherIconSrc(iconCode: string) {
+  return `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
 }
