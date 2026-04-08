@@ -1,21 +1,21 @@
-import React, { useEffect, useState } from "react";
-import ReactDOM from "react-dom";
-import { Box, Grid, InputBase, IconButton, Paper } from "@material-ui/core";
+import { Box, Grid, IconButton, InputBase, Paper } from "@material-ui/core";
 import {
   Add as AddIcon,
   PictureInPicture as PictureInPictureIcon,
 } from "@material-ui/icons";
 import "fontsource-roboto";
-import "./popup.css";
+import React, { useEffect, useState } from "react";
+import ReactDOM from "react-dom";
 import WeatherCard from "../WeatherCard/WeatherCard";
+import { Messages } from "../utils/messages";
 import {
-  setStoredCities,
-  setStoredOptions,
   getStoredCities,
   getStoredOptions,
   LocalStorageOptions,
+  setStoredCities,
+  setStoredOptions,
 } from "../utils/storage";
-import { Messages } from "../utils/messages";
+import "./popup.css";
 
 const App: React.FC<{}> = () => {
   const [cities, setCities] = useState<string[]>([]);
