@@ -14,7 +14,9 @@
     "default_icon": "icon.png"
   },
   "permissions": [
-    "storage"
+    "storage",
+    "contextMenus",
+    "alarms"
   ],
   "options_page": "options.html",
   "background": {
