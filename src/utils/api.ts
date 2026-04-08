@@ -1,4 +1,4 @@
-const OPEN_WEATHER_API_KEY = "<INSERT OPEN WEATHER API KEY>";
+const OPEN_WEATHER_API_KEY = "e3af9ef60dcf15fd9ea0e2229a68ec40";
 
 export interface OpenWeatherData {
   name: string;
